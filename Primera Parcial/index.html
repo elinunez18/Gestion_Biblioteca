@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gestion de Biblioteca</title>
+
+  <!-- Aquí le decimos que use nuestro archivo de estilos -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <h1>Biblioteca Pública</h1>
+
+  <!-- ── PARTE 1: CATÁLOGO DE LIBROS ── -->
+  <section id="seccion-libros">
+    <h2>Lista de libros</h2>
+    <p>Escribe un título y pulsa Añadir. No se permiten duplicados.</p>
+
+    <input type="text" id="book-input" placeholder="Ej. Don Quijote" />
+    <button onclick="addBook()">Añadir</button>
+
+    <p id="book-count">0 libros en el catálogo</p>
+
+    <!-- Aquí aparecerán los libros -->
+    <ul id="book-list"></ul>
+  </section>
+
+  <!-- ──  REGISTRO DE SOCIOS ── -->
+  <section id="seccion-socios">
+    <h2>Registro de Socios</h2>
+
+    <div id="error-box">
+      <strong>Errores encontrados:</strong>
+      <ul id="error-list"></ul>
+    </div>
+
+    <!-- Campos del formulario -->
+    <div class="campo">
+      <label for="socio-num">Número de socio</label>
+      <input type="text" id="socio-num" placeholder="Ej. S-001" />
+      <span class="error-campo" id="err-socio-num"></span>
+    </div>
+
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" placeholder="Tu nombre" />
+      <span class="error-campo" id="err-nombre"></span>
+    </div>
+
+    <div class="campo">
+      <label for="apellido">Apellido</label>
+      <input type="text" id="apellido" placeholder="Tu apellido" />
+      <span class="error-campo" id="err-apellido"></span>
+    </div>
+
+    <div class="campo">
+      <label for="edad">Edad</label>
+      <input type="number" id="edad" placeholder="Entre 12 y 90 años" min="12" max="90" />
+      <span class="error-campo" id="err-edad"></span>
+    </div>
+
+    <div class="campo">
+      <label for="libros">Libros prestados</label>
+      <input type="number" id="libros" placeholder="Hasta cantidad 8" min="1" max="8" />
+      <span class="error-campo" id="err-libros"></span>
+    </div>
+
+    <button onclick="registrarmiembro()">Aceptar</button>
+
+    <!-- Div: lista de socios registrados -->
+    <div id="member-section">
+      <h3>Socios registrados</h3>
+      <ul id="member-list"></ul>
+    </div>
+
+    <!-- estadísticas / promedio -->
+    <div id="stats-section">
+      <h3>Estadísticas</h3>
+      <p>Total de socios: <strong id="stat-total">0</strong></p>
+      <p>Promedio de edades: <strong id="stat-avg">—</strong></p>
+      <p>Total libros prestados: <strong id="stat-books">0</strong></p>
+    </div>
+
+  </section>
+
+  <!-- Aquí le decimos que use nuestro archivo de JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
